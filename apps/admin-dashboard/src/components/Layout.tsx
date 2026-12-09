@@ -190,6 +190,12 @@ export default function Layout() {
           </Box>
         )}
         <Outlet />
+
+        <Box component="footer" sx={{ mt: 4, pt: 2, borderTop: 1, borderColor: "divider", display: "flex", flexWrap: "wrap", gap: 2 }}>
+          <Typography variant="caption" sx={{ width: "100%", opacity: 0.75 }}>GasMobil Uganda · Legal &amp; Policies</Typography>
+          <Typography component="a" variant="body2" href="https://raw.githubusercontent.com/KayanjaJohn/gas_mobil/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Data_Protection_and_Privacy_Policy_v1.0.pdf" target="_blank" rel="noopener noreferrer" sx={{ color: "inherit", textDecoration: "underline" }}>Data Protection &amp; Privacy Policy</Typography>
+          <Typography component="a" variant="body2" href="https://raw.githubusercontent.com/KayanjaJohn/gas_mobil/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Information_Security_Policy_v1.0.pdf" target="_blank" rel="noopener noreferrer" sx={{ color: "inherit", textDecoration: "underline" }}>Information Security Policy</Typography>
+        </Box>
       </Box>
     </Box>
   );
