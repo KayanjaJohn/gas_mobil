@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Linking,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -82,6 +83,18 @@ export default function ProfileScreen() {
         <Text style={styles.editText}>Edit profile information</Text>
       </TouchableOpacity>
 
+      <View style={styles.infoCard}>
+        <Text style={{ color: '#0A3D2E', fontSize: 16, fontWeight: '800', marginBottom: 8 }}>Legal &amp; Policies</Text>
+        <TouchableOpacity style={styles.policyRow} onPress={() => Linking.openURL('https://raw.githubusercontent.com/KayanjaJohn/gas_mobil/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Data_Protection_and_Privacy_Policy_v1.0.pdf')}>
+          <Text style={styles.policyText}>Data Protection & Privacy Policy</Text>
+          <Text style={styles.policyArrow}>↗</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.policyRow} onPress={() => Linking.openURL('https://raw.githubusercontent.com/KayanjaJohn/gas_mobil/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Information_Security_Policy_v1.0.pdf')}>
+          <Text style={styles.policyText}>Information Security Policy</Text>
+          <Text style={styles.policyArrow}>↗</Text>
+        </TouchableOpacity>
+      </View>
+
       <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
         <Text style={styles.logoutText}>Logout</Text>
       </TouchableOpacity>
@@ -162,6 +175,9 @@ const styles = StyleSheet.create({
   infoValue: { fontSize: 14, fontWeight: '600', flex: 1.4, textAlign: 'right' },
   editButton: { backgroundColor: '#FFF8EE', padding: 16, borderRadius: 12, alignItems: 'center', marginBottom: 12 },
   editText: { color: '#0A3D2E', fontSize: 15, fontWeight: '800' },
+  policyRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12, borderTopWidth: 1, borderTopColor: '#D8CDBB' },
+  policyText: { color: '#0A3D2E', fontSize: 14, fontWeight: '600' },
+  policyArrow: { color: '#F36A21', fontSize: 16, fontWeight: '800' },
   logoutButton: { backgroundColor: '#DC2626', padding: 16, borderRadius: 12, alignItems: 'center' },
   logoutText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
   modalBackdrop: { flex: 1, justifyContent: 'center', padding: 20, backgroundColor: 'rgba(0,0,0,0.62)' },
