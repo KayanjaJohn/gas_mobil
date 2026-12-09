@@ -1,5 +1,5 @@
 import Icon from "@expo/vector-icons/MaterialCommunityIcons";
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from "react-native";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Linking } from "react-native";
 import { useRouter } from "expo-router";
 import TopBar from "../src/components/TopBar";
 
@@ -31,12 +31,16 @@ export default function SettingsScreen() {
           </TouchableOpacity>
         </View>
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Privacy</Text>
-          <TouchableOpacity style={styles.row} onPress={() => Alert.alert("Privacy Policy", "Your data is encrypted and never sold to third parties.")}>
-            <Text style={styles.rowText}>Privacy Policy</Text>
-            <Text style={styles.chev}>›</Text>
+          <Text style={styles.cardTitle}>Privacy &amp; Legal</Text>
+          <TouchableOpacity style={styles.row} onPress={() => Linking.openURL("https://raw.githubusercontent.com/KayanjaJohn/gas_mobil/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Data_Protection_and_Privacy_Policy_v1.0.pdf")}>
+            <Text style={styles.rowText}>Data Protection & Privacy Policy</Text>
+            <Text style={styles.chev}>↗</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.row} onPress={() => Alert.alert("Terms of Service", "Standard terms for gas cylinder delivery services.")}>
+          <TouchableOpacity style={styles.row} onPress={() => Linking.openURL("https://raw.githubusercontent.com/KayanjaJohn/gas_mobil/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Information_Security_Policy_v1.0.pdf")}>
+            <Text style={styles.rowText}>Information Security Policy</Text>
+            <Text style={styles.chev}>↗</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.row} onPress={() => Alert.alert("Terms of Service", "Please refer to the GasMobil Terms and Conditions published on our platform.")}>
             <Text style={styles.rowText}>Terms of Service</Text>
             <Text style={styles.chev}>›</Text>
           </TouchableOpacity>
