@@ -34,7 +34,7 @@ async function sendEmail({ to, subject, html }: { to: string; subject: string; h
 
 export const register = async (req: Request, res: Response) => {
   try {
-    const { name, email, phone, password, address, city, latitude, longitude } = req.body;
+    const { name, email, phone, password, address, city, latitude, longitude, acceptedTerms, termsVersion } = req.body;
 
     // SECURITY FIX: Force role to customer — never trust client-sent role
     const role = "customer";
@@ -43,6 +43,13 @@ export const register = async (req: Request, res: Response) => {
       return res.status(400).json({
         success: false,
         error: "Name, email, phone, and password are required",
+      });
+    }
+
+    if (acceptedTerms !== true || termsVersion !== "1.0") {
+      return res.status(400).json({
+        success: false,
+        error: "You must accept the current GasMobil Terms and Conditions before creating an account.",
       });
     }
 
@@ -69,6 +76,8 @@ export const register = async (req: Request, res: Response) => {
       email,
       phone,
       password: hashedPassword,
+      termsAcceptedAt: new Date(),
+      termsVersion,
       role,
       isActive: true,
       address: address || null,
