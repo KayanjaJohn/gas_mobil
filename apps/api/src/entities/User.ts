@@ -24,6 +24,12 @@ export class User {
   @Column({ type: "varchar", length: 255 })
   password!: string;
 
+  @Column({ type: "timestamp", nullable: true })
+  termsAcceptedAt!: Date | null;
+
+  @Column({ type: "varchar", length: 20, nullable: true })
+  termsVersion!: string | null;
+
   @Column({ type: "enum", enum: ["admin", "agent", "driver", "customer"], default: "customer" })
   role!: UserRole;
 
