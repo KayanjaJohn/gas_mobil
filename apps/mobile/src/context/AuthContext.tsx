@@ -37,6 +37,8 @@ interface RegisterCredentials {
   city?: string;
   latitude?: number;
   longitude?: number;
+  acceptedTerms: boolean;
+  termsVersion: string;
 }
 
 interface AuthContextType {
@@ -221,12 +223,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(userData);
   }, []);
 
-  const register = useCallback(async ({ name, email, phone, password, address, city, latitude, longitude }: RegisterCredentials) => {
+  const register = useCallback(async ({ name, email, phone, password, address, city, latitude, longitude, acceptedTerms, termsVersion }: RegisterCredentials) => {
     if (__DEV__) console.log('[Auth] Register attempt:', email);
     const res = await apiRequest<{ token: string; accessToken?: string; refreshToken?: string; user: User }>(
       'post', '/auth/register', {
         name, email, phone, password, role: 'customer',
-        address, city, latitude, longitude,
+        address, city, latitude, longitude, acceptedTerms, termsVersion,
       }
     );
     if (!res.success || !res.data) throw new Error('Registration failed');
