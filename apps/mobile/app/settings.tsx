@@ -32,15 +32,15 @@ export default function SettingsScreen() {
         </View>
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Privacy &amp; Legal</Text>
-          <TouchableOpacity style={styles.row} onPress={() => Linking.openURL("https://raw.githubusercontent.com/KayanjaJohn/gas_mobil/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Data_Protection_and_Privacy_Policy_v1.0.pdf")}>
+          <TouchableOpacity style={styles.row} onPress={() => Linking.openURL("https://api.gas-mobil.com/policies/GasMobil_Uganda_Data_Protection_and_Privacy_Policy_v1.0.pdf")}>
             <Text style={styles.rowText}>Data Protection & Privacy Policy</Text>
             <Text style={styles.chev}>↗</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.row} onPress={() => Linking.openURL("https://raw.githubusercontent.com/KayanjaJohn/gas_mobil/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Information_Security_Policy_v1.0.pdf")}>
+          <TouchableOpacity style={styles.row} onPress={() => Linking.openURL("https://api.gas-mobil.com/policies/GasMobil_Uganda_Information_Security_Policy_v1.0.pdf")}>
             <Text style={styles.rowText}>Information Security Policy</Text>
             <Text style={styles.chev}>↗</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.row} onPress={() => Alert.alert("Terms of Service", "Please refer to the GasMobil Terms and Conditions published on our platform.")}>
+          <TouchableOpacity style={styles.row} onPress={() => Linking.openURL("https://api.gas-mobil.com/policies/GasMobil_Uganda_Terms_and_Conditions_v1.0.pdf")}>
             <Text style={styles.rowText}>Terms of Service</Text>
             <Text style={styles.chev}>›</Text>
           </TouchableOpacity>
