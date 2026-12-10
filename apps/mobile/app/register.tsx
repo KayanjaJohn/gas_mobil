@@ -25,7 +25,7 @@ export default function RegisterScreen() {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [step, setStep] = useState(1);
 
-  const termsUrl = "https://github.com/KayanjaJohn/gas_mobil/blob/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Terms_and_Conditions_v1.0.md";
+  const termsUrl = "https://api.gas-mobil.com/policies/GasMobil_Uganda_Terms_and_Conditions_v1.0.pdf";
 
   useEffect(() => { if (isAuthenticated) router.replace("/(tabs)"); }, [isAuthenticated, router]);
 
