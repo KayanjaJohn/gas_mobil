@@ -42,7 +42,7 @@ export default function RegisterScreen() {
     if (!address.trim() || !city.trim()) { showAlert("Delivery address required", "Enter your delivery address and city.", "warning"); return; }
     setLoading(true);
     try {
-      await register({ name, email, phone, password, address, city });
+      await register({ name, email, phone, password, address, city, acceptedTerms: true, termsVersion: "1.0" });
       showAlert("Welcome to GasMobil", "Your customer account has been created successfully.", "success");
       router.replace("/(tabs)");
     } catch (error: any) {
