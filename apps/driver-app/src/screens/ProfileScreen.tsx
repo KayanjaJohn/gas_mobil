@@ -85,11 +85,11 @@ export default function ProfileScreen() {
 
       <View style={styles.infoCard}>
         <Text style={{ color: '#0A3D2E', fontSize: 16, fontWeight: '800', marginBottom: 8 }}>Legal &amp; Policies</Text>
-        <TouchableOpacity style={styles.policyRow} onPress={() => Linking.openURL('https://raw.githubusercontent.com/KayanjaJohn/gas_mobil/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Data_Protection_and_Privacy_Policy_v1.0.pdf')}>
+        <TouchableOpacity style={styles.policyRow} onPress={() => Linking.openURL('https://api.gas-mobil.com/policies/GasMobil_Uganda_Data_Protection_and_Privacy_Policy_v1.0.pdf')}>
           <Text style={styles.policyText}>Data Protection & Privacy Policy</Text>
           <Text style={styles.policyArrow}>↗</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.policyRow} onPress={() => Linking.openURL('https://raw.githubusercontent.com/KayanjaJohn/gas_mobil/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Information_Security_Policy_v1.0.pdf')}>
+        <TouchableOpacity style={styles.policyRow} onPress={() => Linking.openURL('https://api.gas-mobil.com/policies/GasMobil_Uganda_Information_Security_Policy_v1.0.pdf')}>
           <Text style={styles.policyText}>Information Security Policy</Text>
           <Text style={styles.policyArrow}>↗</Text>
         </TouchableOpacity>
