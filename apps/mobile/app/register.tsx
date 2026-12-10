@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import {
-  ActivityIndicator, Image, ImageBackground, ScrollView, StyleSheet,
+  ActivityIndicator, Image, ImageBackground, Linking, ScrollView, StyleSheet,
   Text, TextInput, TouchableOpacity, View,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -22,7 +22,10 @@ export default function RegisterScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [step, setStep] = useState(1);
+
+  const termsUrl = "https://github.com/KayanjaJohn/gas_mobil/blob/fix/gasmobil-final-release-20261111/docs/policies/GasMobil_Uganda_Terms_and_Conditions_v1.0.md";
 
   useEffect(() => { if (isAuthenticated) router.replace("/(tabs)"); }, [isAuthenticated, router]);
 
@@ -35,6 +38,7 @@ export default function RegisterScreen() {
     return true;
   };
   const handleRegister = async () => {
+    if (!acceptedTerms) { showAlert("Agreement required", "Please read and agree to the GasMobil Terms and Conditions before creating your account.", "warning"); return; }
     if (!address.trim() || !city.trim()) { showAlert("Delivery address required", "Enter your delivery address and city.", "warning"); return; }
     setLoading(true);
     try {
@@ -100,6 +104,14 @@ export default function RegisterScreen() {
             <>
               {field("Delivery address (street, building, area)", address, setAddress, { icon: "location-outline", multiline: true })}
               {field("City or town", city, setCity, { icon: "business-outline", autoCapitalize: "words" })}
+              <TouchableOpacity style={styles.termsCheckboxRow} activeOpacity={0.8} onPress={() => setAcceptedTerms(value => !value)} accessibilityRole="checkbox" accessibilityState={{ checked: acceptedTerms }}>
+                <Ionicons name={acceptedTerms ? "checkbox" : "square-outline"} size={23} color={acceptedTerms ? "#7BE0A8" : "#FFC08F"} />
+                <Text style={styles.termsCheckboxText}>I have read and agree to the GasMobil Terms and Conditions.</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.termsLinkButton} onPress={() => Linking.openURL(termsUrl).catch(() => showAlert("Unable to open link", "Please try again or open the Terms and Conditions from the GasMobil website.", "error"))}>
+                <Text style={styles.termsLink}>Read Terms and Conditions</Text>
+                <Ionicons name="open-outline" size={14} color="#FFC08F" />
+              </TouchableOpacity>
               <TouchableOpacity style={[styles.button, loading && styles.disabled]} onPress={handleRegister} disabled={loading}>
                 {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Create account</Text>}
               </TouchableOpacity>
@@ -133,6 +145,10 @@ const styles = StyleSheet.create({
   input: { flex: 1, color: "#FFF8EE", paddingVertical: 13, fontSize: 14, fontFamily: "sans-serif" },
   button: { minHeight: 53, borderRadius: 11, backgroundColor: "#F36A21", alignItems: "center", justifyContent: "center", marginTop: 7 },
   buttonText: { color: "#fff", fontSize: 15, fontWeight: "900", fontFamily: "sans-serif" }, disabled: { opacity: .6 },
+  termsCheckboxRow: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 3, marginBottom: 4 },
+  termsCheckboxText: { flex: 1, color: "#FFF8EE", fontSize: 13, lineHeight: 19 },
+  termsLinkButton: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 5, paddingVertical: 7, marginBottom: 5 },
+  termsLink: { color: "#FFC08F", fontSize: 13, fontWeight: "800", textDecorationLine: "underline" },
   secondaryButton: { alignItems: "center", padding: 12 }, secondaryText: { color: "#FFC08F", fontWeight: "700" },
   bottomRow: { flexDirection: "row", justifyContent: "center", marginTop: 20 }, bottomText: { color: "#D6E2DB", fontSize: 12 },
   link: { color: "#FFC08F", fontWeight: "900", fontSize: 12 },
