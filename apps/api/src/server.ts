@@ -124,6 +124,10 @@ app.use('/api', apiLimiter);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+// ── Public legal documents (served from the GasMobil API domain) ─────────
+const policiesDir = path.resolve(process.cwd(), "public", "policies");
+app.use("/policies", express.static(policiesDir, { fallthrough: false, immutable: true, maxAge: "1d" }));
+
 // ── Static Files ─────────────────
 app.use("/uploads", express.static(uploadsRoot, { fallthrough: false, immutable: true, maxAge: "7d" }));
 app.use("/api/uploads", express.static(uploadsRoot, { fallthrough: false, immutable: true, maxAge: "7d" }));
