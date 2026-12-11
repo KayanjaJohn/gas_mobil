@@ -23,6 +23,7 @@ RUN npm install --omit=dev --legacy-peer-deps
 
 # Copy built files from builder
 COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/public/policies ./public/policies
 
 # Create non-root user and writable upload directories
 RUN addgroup -g 1001 -S nodejs \
