@@ -128,6 +128,33 @@ app.use(express.urlencoded({ extended: true }));
 const policiesDir = path.resolve(process.cwd(), "public", "policies");
 app.use("/policies", express.static(policiesDir, { fallthrough: false, immutable: true, maxAge: "1d" }));
 
+
+// ── Public mobile application downloads (persistent storage) ─────────
+const downloadsDir = path.resolve(
+  process.env.DOWNLOADS_DIR || path.join(process.cwd(), "data", "downloads")
+);
+
+if (!fs.existsSync(downloadsDir)) {
+  fs.mkdirSync(downloadsDir, { recursive: true });
+  console.log("[Server] Created downloads directory:", downloadsDir);
+}
+
+app.use(
+  "/downloads",
+  express.static(downloadsDir, {
+    fallthrough: false,
+    immutable: true,
+    maxAge: "1d",
+    setHeaders: (res) => {
+      res.setHeader(
+        "Content-Type",
+        "application/vnd.android.package-archive"
+      );
+      res.setHeader("Content-Disposition", "attachment");
+      res.setHeader("X-Content-Type-Options", "nosniff");
+    },
+  })
+);
 // ── Static Files ─────────────────
 app.use("/uploads", express.static(uploadsRoot, { fallthrough: false, immutable: true, maxAge: "7d" }));
 app.use("/api/uploads", express.static(uploadsRoot, { fallthrough: false, immutable: true, maxAge: "7d" }));
