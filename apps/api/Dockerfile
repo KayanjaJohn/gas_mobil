@@ -26,13 +26,16 @@ COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/public/policies ./public/policies
 
 # Create non-root user and writable upload directories
-RUN addgroup -g 1001 -S nodejs \
+RUN apk add --no-cache su-exec \
+    && addgroup -g 1001 -S nodejs \
     && adduser -S nodejs -u 1001 \
-    && mkdir -p /app/uploads/products \
-    && chown -R nodejs:nodejs /app/uploads
+    && mkdir -p /app/uploads/products /app/data/downloads \
+    && chown -R nodejs:nodejs /app/uploads /app/data
 
-USER nodejs
+# Start as root only long enough to prepare the mounted downloads directory.
+# The API process itself always runs as the unprivileged nodejs user.
+USER root
 
 EXPOSE 5000
 
-CMD ["node", "dist/server.js"]
+CMD ["sh", "-c", "mkdir -p /app/data/downloads && chown nodejs:nodejs /app/data/downloads && exec su-exec nodejs node dist/server.js"]
