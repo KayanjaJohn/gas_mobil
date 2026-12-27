@@ -1,5 +1,6 @@
 FROM nginx:1.27-alpine
 COPY index.html /usr/share/nginx/html/index.html
+COPY privacy-policy.html /usr/share/nginx/html/privacy-policy.html
 COPY favicon.svg /usr/share/nginx/html/favicon.svg
 COPY favicon.png /usr/share/nginx/html/favicon.png
 COPY gasmobil-mark.svg /usr/share/nginx/html/gasmobil-mark.svg
