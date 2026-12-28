@@ -1,6 +1,7 @@
 FROM nginx:1.27-alpine
 COPY index.html /usr/share/nginx/html/index.html
 COPY privacy-policy.html /usr/share/nginx/html/privacy-policy.html
+COPY terms.html /usr/share/nginx/html/terms.html
 COPY delete-account.html /usr/share/nginx/html/delete-account.html
 COPY favicon.svg /usr/share/nginx/html/favicon.svg
 COPY favicon.png /usr/share/nginx/html/favicon.png
